@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HBD PRADIPTA!</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Antique:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Shippori Antique', sans-serif;
+      background: linear-gradient(to bottom, #ffe1e1, #ff217de0), url(./r.jpg);
+      overflow: hidden;
+      color: white;
+    }
+
+    /* 💖 Circle Photo */
+    .circle-frame {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid #ff69b4;
+      box-shadow: 0 0 20px #ff69b4, 0 0 50px #ff1493;
+    }
+
+    .circle-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 💬 Message Box */
+    .message-box {
+      position: absolute;
+      top: 200px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 20px;
+      width: 80%;
+      max-width: 400px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(255,20,147,0.5);
+      text-align: center;
+      font-size: 18px;
+    }
+
+    /* ✉️ Envelopes */
+    .envelopes {
+      position: absolute;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 50px;
+    }
+
+    .envelope-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .envelope {
+      width: 90px;
+      height: 60px;
+      background: #ff69b4;
+      position: relative;
+      border-radius: 5px;
+      box-shadow: 0 0 15px #ff1493;
+      overflow: hidden;
+    }
+
+    /* Flap */
+    .flap {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #ff1493;
+      clip-path: polygon(0 0, 50% 60%, 100% 0);
+      transform-origin: top;
+      transition: 0.6s;
+      z-index: 2;
+    }
+
+    /* Letter */
+    .letter {
+      position: absolute;
+      width: 80%;
+      height: 70%;
+      background: white;
+      top: 15%;
+      left: 10%;
+      border-radius: 5px;
+      transition: 0.6s;
+      z-index: 1;
+    }
+
+    /* Animation */
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope.open .letter {
+      transform: translateY(-60px);
+    }
+
+    /* Text below envelope */
+    .envelope-box p {
+      margin-top: 10px;
+      text-shadow: 0 0 10px #ff1493;
+    }
+
+    /* 📬 Popup */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff0f5;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 0 40px #ff1493;
+      width: 80%;
+      max-width: 500px;
+      color: black;
+    }
+
+    .popup-content {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .popup img {
+      width: 140px;
+      border-radius: 15px;
+    }
+
+    .close {
+      float: right;
+      cursor: pointer;
+      font-size: 20px;
+      color: #ff1493;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🎵 MUSIC -->
+  <audio src="./GURU RANDHAWA – Azul Karaoke With Lyrics Bollywood Hindi Song Karaoke 2025 - KaraokeZone (128k).mp3" id="linkmp3" autoplay loop></audio>
+
+  <!-- 💖 Circle Photo -->
+  <div class="circle-frame">
+    <img src="./motu1.jpeg">
+  </div>
+
+  <!-- 💬 Message -->
+  <div class="message-box">
+    Happy Birthday Pradipta 💖<br>
+    You are my favorite person forever ✨
+  </div>
+
+  <!-- ✉️ Envelopes -->
+  <div class="envelopes">
+
+    <div class="envelope-box" onclick="openEnvelope(this,'card1')">
+      <div class="envelope">
+        <div class="flap"></div>
+        <div class="letter"></div>
+      </div>
+      <p>Open it</p>
+    </div>
+
+    <div class="envelope-box" onclick="openEnvelope(this,'card2')">
+      <div class="envelope">
+        <div class="flap"></div>
+        <div class="letter"></div>
+      </div>
+      <p>Open it</p>
+    </div>
+
+    <div class="envelope-box" onclick="openEnvelope(this,'card3')">
+      <div class="envelope">
+        <div class="flap"></div>
+        <div class="letter"></div>
+      </div>
+      <p>Open it</p>
+    </div>
+
+  </div>
+
+  <!-- 📬 POPUPS -->
+  <div id="card1" class="popup">
+    <span class="close" onclick="closeCard('card1')">✖</span>
+    <div class="popup-content">
+      <img src="./motu2.jpeg">
+      <div>
+        <h3>My Love 💖</h3>
+        <p>You make my life brighter and more beautiful every day ✨ Your smile is my happiness and your presence is my peace ❤️ I feel lucky to have you in my life 💫</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="card2" class="popup">
+    <span class="close" onclick="closeCard('card2')">✖</span>
+    <div class="popup-content">
+      <img src="./motu3.jpeg">
+      <div>
+        <h3>💕 My Forever</h3>
+        <p>With you, I have found my home 🏡 I want to be with you in every moment, no matter what life brings 🤝 You are my today and my forever 💖.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="card3" class="popup">
+    <span class="close" onclick="closeCard('card3')">✖</span>
+    <div class="popup-content">
+      <img src="./motu4.jpeg">
+      <div>
+        <h3>💗 My Everything</h3>
+        <p>You are my smile 😊 my strength 💪 and my happiness 💕 Every heartbeat reminds me of you 💓 You truly mean everything to me 💫</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentEnvelope = null;
+
+function openEnvelope(el, id){
+  let env = el.querySelector(".envelope");
+
+  currentEnvelope = env; // store current envelope
+
+  env.classList.add("open");
+
+  setTimeout(()=>{
+    document.getElementById(id).style.display="block";
+    document.getElementById("linkmp3").play();
+  },700);
+}
+
+    function closeCard(id){
+  document.getElementById(id).style.display="none";
+
+  // reset envelope
+  if(currentEnvelope){
+    currentEnvelope.classList.remove("open");
+  }
+}
+    window.onload = function () {
+  let audio = document.getElementById("linkmp3");
+
+  audio.volume = 0.8; // 🔊 80% volume
+
+  // try autoplay
+  audio.play().catch(() => {
+    // fallback if blocked
+    document.body.addEventListener("click", () => {
+      audio.play();
+    }, { once: true });
+  });
+};
+  </script>
+
+</body>
+</html>
